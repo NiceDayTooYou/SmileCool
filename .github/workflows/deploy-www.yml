@@ -1,0 +1,34 @@
+name: Deploy www to GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: ['20231996']
+    paths: ['.github/workflows/deploy-www.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '20231996'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+      - name: Install
+        run: npm install --legacy-peer-deps
+      - name: Build and export
+        run: |
+          npx next build
+          npx next export
+          touch out/.nojekyll
+          echo 'www.199681.xyz' > out/CNAME
+          ls out
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: gh-pages
+          cname: www.199681.xyz
