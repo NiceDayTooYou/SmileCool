@@ -1,6 +1,4 @@
 import NProgress from 'nprogress';
-import splitbee from '@splitbee/web';
-import { Analytics } from '@vercel/analytics/react';
 import { AppProps } from 'next/app';
 import { ThemeProvider } from 'next-themes';
 import { useEffectOnce, useEvent } from 'react-use';
@@ -22,8 +20,6 @@ NProgress.configure({
 	speed: 800,
 });
 
-export { reportWebVitals } from 'next-axiom';
-
 export default function App({ Component, pageProps }: AppProps): JSX.Element {
 	const router = useRouter();
 	const [play] = useClick();
@@ -37,15 +33,16 @@ export default function App({ Component, pageProps }: AppProps): JSX.Element {
 		router.events.on('routeChangeError', () => NProgress.done());
 
 		if (process.env.NODE_ENV === 'production')
-			splitbee.init({
-				disableCookie: true,
-			});
+			import('@splitbee/web').then(({ default: splitbee }) =>
+				splitbee.init({
+					disableCookie: true,
+				}),
+			);
 	});
 
 	return (
 		<ThemeProvider attribute="class" defaultTheme={Theme.SYSTEM} themes={Object.values(Theme)}>
 			<Hyperspace />
-			<Analytics />
 			<Component {...pageProps} />
 			<style jsx global>{`
 				#nprogress .bar {
