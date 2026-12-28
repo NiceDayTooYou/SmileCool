@@ -1,0 +1,10 @@
+/* Hyperspace 主站预览：纯黑绿色星线背景，按钮恢复原始样式 */
+html,body{background:#000!important;color:#f5f5f5!important}
+body{position:relative}
+#__next{position:relative;z-index:1}
+main a,h1,h2,p{color:#fff!important}
+
+
+
+
+
