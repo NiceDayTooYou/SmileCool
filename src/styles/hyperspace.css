@@ -2,9 +2,7 @@
 html,body{background:#000!important;color:#f5f5f5!important}
 body{position:relative}
 #__next{position:relative;z-index:1}
-main a,h1,h2,p{color:#fff!important}
-
-
-
-
-
+main h1,main h2,main p{color:#fff!important}
+:root{color-scheme:light}
+.dark{color-scheme:dark}
+main{position:relative;z-index:1}
