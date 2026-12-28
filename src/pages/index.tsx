@@ -28,6 +28,13 @@ const ACTIONS: Array<NavigationItem> = [
 		icon: <Icon className="mr-3" icon="feather:copy" />,
 		text: '博客',
 	},
+	{
+		type: NavigationItemType.LINK,
+		external: true,
+		href: 'https://web.199681.xyz',
+		icon: <Icon className="mr-3" icon="feather:star" />,
+		text: 'Write',
+	},
 ];
 
 export default function HomePage(): JSX.Element {
