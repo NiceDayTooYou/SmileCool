@@ -12,7 +12,7 @@ export default defineConfig({
 	plugins: [require('windicss/plugin/line-clamp'), require('windicss/plugin/typography')],
 	shortcuts: {
 		'default-focus':
-			'focus:(outline-none ring-4 ring-offset-4 dark:ring-offset-gray-900 ring-primary-500)',
+			'focus-visible:(outline-none ring-4 ring-offset-4 dark:ring-offset-gray-900 ring-primary-500)',
 		'default-transition': 'transition ease-in-out duration-300',
 	},
 	theme: {
@@ -38,6 +38,9 @@ export default defineConfig({
 					'60%': { transform: 'rotate(0deg)' },
 					'100%': { transform: 'rotate(0deg)' },
 				},
+			},
+			scale: {
+				97: '0.97',
 			},
 			saturate: {
 				DEFAULT: {
