@@ -36,7 +36,7 @@ const StyledMenuItem = forwardRef<HTMLAnchorElement, MenuLinkProps>(function Sty
 				'flex items-center px-4 py-3 text-sm font-medium tracking-wide cursor-pointer default-transition',
 				active
 					? 'bg-gray-100/50 text-gray-900 dark:bg-gray-700/50 dark:text-white'
-					: 'text-gray-400 hover:text-gray-700 dark:hover:text-white',
+					: 'text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white',
 				className,
 			)}
 			ref={ref}
@@ -92,7 +92,7 @@ export function Dropdown({ children, items, position = 'top-left' }: StandardPro
 						show={open}>
 						<Menu.Items
 							className={clsx(
-								'absolute w-[calc(100vw-1rem)] sm:w-56 mt-2 bg-gray-50 bg-opacity-75 dark:bg-gray-900 dark:bg-opacity-75 backdrop-filter backdrop-blur-sm border border-gray-100 dark:border-gray-500 rounded-md shadow-lg divide-y divide-gray-100 dark:divide-gray-500 focus:outline-none',
+								'absolute z-50 w-[min(20rem,calc(100vw-1rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto mt-2 bg-gray-50 dark:bg-gray-900 backdrop-filter backdrop-blur-sm border border-gray-100 dark:border-gray-500 rounded-md shadow-lg divide-y divide-gray-100 dark:divide-gray-500 focus:outline-none',
 								position === 'top-left' && 'origin-top-left left-0',
 								position === 'top-right' && 'origin-top-right right-0',
 							)}>
