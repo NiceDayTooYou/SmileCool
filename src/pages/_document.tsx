@@ -3,9 +3,10 @@ import { Head, Html, Main, NextScript } from 'next/document';
 
 export default function Document(): JSX.Element {
 	return (
-		<Html lang="en">
+		<Html lang="zh-CN">
 			<Head>
-				<link rel="icon" type="image/png" href="/favicon.png" />
+				<link rel="icon" type="image/png" href="/favicon.png" /> 				
+				<meta name="theme-color" content="#000000" />
 			</Head>
 			<body
 				className={clsx(

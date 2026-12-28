@@ -26,7 +26,7 @@ const ACTIONS: Array<NavigationItem> = [
 		type: NavigationItemType.LINK,
 		href: 'https://199681.xyz',
 		icon: <Icon className="mr-3" icon="feather:copy" />,
-		text: '主页',
+		text: '博客',
 	},
 	{
 		type: NavigationItemType.LINK,
@@ -54,11 +54,11 @@ export default function HomePage(): JSX.Element {
 						as="h1"
 						animation={{
 							opacity: [0, 1],
-							scale: [0.75, 1],
+							scale: [0.96, 1],
 						}}
 						className="text-gray-500 dark:text-white text-5xl sm:text-6xl md:text-6xl lg:text-8xl tracking-tight font-extrabold">
 						Hello <span className="inline-block origin-70 hover:(animate-wave)">😶</span>{' '}
-						i&apos;s my <br className="hidden sm:block" />name{' '}
+						I&apos;m <br className="hidden sm:block" />
 						<Pill.Standard className="mt-4">Li Yong</Pill.Standard>
 					</Animate>
 
@@ -66,11 +66,11 @@ export default function HomePage(): JSX.Element {
 						as="p"
 						animation={{
 							opacity: [0, 1],
-							scale: [0.75, 1],
+							scale: [0.96, 1],
 						}}
 						className="max-w-xs mt-4 md:mt-8 mx-auto text-base text-gray-400 sm:text-lg md:text-xl md:max-w-3xl"
 						transition={{
-							delay: 0.5,
+							delay: 0.15,
 						}}>
 						{description}
 					</Animate>
@@ -82,13 +82,13 @@ export default function HomePage(): JSX.Element {
 							return (
 								<Animate
 									animation={{
-										y: [50, 0],
+										y: [16, 0],
 										opacity: [0, 1],
 									}}
 									className="w-full sm:w-auto"
 									key={index}
 									transition={{
-										delay: 0.1 * (index + 2) + 0.5,
+										delay: 0.2 + 0.05 * index,
 									}}>
 									<Button.Outline href={action.href}>
 										{action.icon}

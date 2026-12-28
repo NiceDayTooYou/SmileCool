@@ -9,18 +9,26 @@ export function useSeoProps(
 	const router = useRouter();
 
 	const title = 'Li Yong';
-        const description = "Hello 😶 i's my name Li Yong";
+        const description = "Hello 😶 I'm Li Yong";
+
+	const url = `https://www.199681.xyz${router.asPath === '/' ? '' : router.asPath}`;
 
 	return {
 		title,
 		description,
-		canonical: `https://link.liyong.online/${router.asPath}`,
+		canonical: url,
 		openGraph: {
 			title,
 			description,
-			site_name: 'nuro',
-			url: `https://link.liyong.online/${router.asPath}`,
+			site_name: 'Li Yong',
+			url,
 			type: 'website',
+			images: [
+				{
+					url: 'https://www.199681.xyz/favicon.png',
+					alt: 'Li Yong',
+				},
+			],
 		},
 		// 删除twitter对象
 		...props,
