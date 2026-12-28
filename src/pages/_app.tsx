@@ -9,9 +9,11 @@ import { useRouter } from 'next/router';
 import 'inter-ui/inter.css';
 import 'nprogress/nprogress.css';
 import 'windi.css';
+import '../styles/hyperspace.css';
 
 import { colors, useClick } from '~/lib';
 import { Theme } from '~/types';
+import Hyperspace from '../components/Hyperspace';
 
 NProgress.configure({
 	easing: 'ease',
@@ -42,6 +44,7 @@ export default function App({ Component, pageProps }: AppProps): JSX.Element {
 
 	return (
 		<ThemeProvider attribute="class" defaultTheme={Theme.SYSTEM} themes={Object.values(Theme)}>
+			<Hyperspace />
 			<Analytics />
 			<Component {...pageProps} />
 			<style jsx global>{`
