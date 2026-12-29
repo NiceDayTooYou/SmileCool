@@ -24,3 +24,5 @@ button:active svg{transform:scale(.88) rotate(-6deg);transition-duration:.12s}
 button[aria-expanded="true"] svg{transform:rotate(8deg) scale(1.05)}
 button:focus-visible,[role="menuitem"]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){button,button svg,[role="menu"] [role="menuitem"]{transition:none}button:active,main button:hover{transform:none}}
+[role="menu"]>div,[role="menu"]>div>div{background:transparent!important}
+[role="menu"] [role="menuitem"]:hover{background:rgba(127,127,127,.14)!important}
