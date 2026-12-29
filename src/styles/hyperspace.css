@@ -8,3 +8,21 @@ html.dark main h1,html.dark main h2,html.dark main p{color:#fff!important}
 :root{color-scheme:light}
 .dark{color-scheme:dark}
 main{position:relative;z-index:1}
+/* preview/liquid-glass: Liquid Glass (native CSS/SVG, React17-safe) + Animate UI spring feel. Shapes unchanged. */
+:root{--lg-spring:cubic-bezier(.34,1.56,.64,1);--lg-press:cubic-bezier(.2,.9,.3,1)}
+[role="menu"],main button{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 45%,rgba(255,255,255,.24))!important;-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(1.08);backdrop-filter:blur(14px) saturate(180%) brightness(1.08);backdrop-filter:url(#liquid-glass) blur(3px) saturate(180%) brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.28),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.08)}
+html.dark [role="menu"],html.dark main button{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(120,255,190,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.20),inset -1px 0 0 rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.55),0 0 18px rgba(80,255,170,.10)}
+[role="menu"]{border:1px solid rgba(255,255,255,.55)!important;overflow:hidden}
+html.dark [role="menu"]{border-color:rgba(255,255,255,.22)!important}
+[role="menu"] [role="menuitem"]{transition:background .18s ease,transform .35s var(--lg-spring)}
+[role="menu"] [role="menuitem"]:active{transform:scale(.97)}
+button{transition:transform .45s var(--lg-spring),box-shadow .3s ease,background-color .25s ease;-webkit-tap-highlight-color:transparent}
+button svg{display:block;margin:auto;transition:transform .5s var(--lg-spring)}
+@media(hover:hover){main button:hover,header button:hover,nav button:hover{transform:scale(1.045)}button:hover svg{transform:scale(1.08)}}
+button:active{transform:scale(.90);transition-duration:.12s;transition-timing-function:var(--lg-press)}
+button:active svg{transform:scale(.88) rotate(-6deg);transition-duration:.12s}
+button[aria-expanded="true"] svg{transform:rotate(8deg) scale(1.05)}
+button:focus-visible,[role="menuitem"]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button,button svg,[role="menu"] [role="menuitem"]{transition:none}button:active,main button:hover{transform:none}}
+[role="menu"]>div,[role="menu"]>div>div{background:transparent!important}
+[role="menu"] [role="menuitem"]:hover{background:rgba(127,127,127,.14)!important}
