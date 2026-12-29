@@ -1,3 +1,4 @@
+import splitbee from '@splitbee/web';
 import NProgress from 'nprogress';
 import { AppProps } from 'next/app';
 import { ThemeProvider } from 'next-themes';
@@ -28,6 +29,8 @@ export default function App({ Component, pageProps }: AppProps) {
 	useEvent('mouseup', () => play());
 
 	useEffectOnce(() => {
+		splitbee.init();
+
 		router.events.on('routeChangeStart', () => NProgress.start());
 		router.events.on('routeChangeComplete', () => NProgress.done());
 		router.events.on('routeChangeError', () => NProgress.done());
@@ -37,8 +40,8 @@ export default function App({ Component, pageProps }: AppProps) {
 		<>
 			<ThemeProvider
 				attribute="class"
-				defaultTheme={Theme.Light}
-				value={{ [Theme.Light]: Theme.Light, [Theme.Dark]: Theme.Dark }}
+				defaultTheme={Theme.SYSTEM}
+				value={{ [Theme.LIGHT]: Theme.LIGHT, [Theme.DARK]: Theme.DARK }}
 			>
 				<Hyperspace />
 				{/* Liquid Glass lens refraction (native SVG, React 17-safe) */}
@@ -52,6 +55,15 @@ export default function App({ Component, pageProps }: AppProps) {
 				</svg>
 				<Component {...pageProps} />
 			</ThemeProvider>
+
+			<style jsx global>{`
+				#nprogress .bar {
+					background: ${colors.nprogress};
+				}
+				#nprogress .peg {
+					box-shadow: 0 0 10px ${colors.nprogress}, 0 0 5px ${colors.nprogress};
+				}
+			`}</style>
 		</>
 	);
 }
