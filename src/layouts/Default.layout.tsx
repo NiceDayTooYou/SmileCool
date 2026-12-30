@@ -29,9 +29,9 @@ export function DefaultLayout({
 		<>
 			<NextSeo {...seo} />
 			<Navbar.Standard />
-			<main className="flex flex-col justify-center px-8">
+			<main className="relative z-10 flex flex-col justify-center px-8">
 				{showBackground && <Background />}
-				{children}
+				<div className="relative z-10 w-full">{children}</div>
 			</main>
 		</>
 	);

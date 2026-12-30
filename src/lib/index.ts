@@ -7,6 +7,7 @@
 export { colors } from './colors';
 export { STATE_KEY, usePersistantState } from './state';
 export { useClick } from './sounds';
+export { heroItem, heroStagger, springSnappy, springSoft } from './motion';
 export { useNavigation } from './navigation';
 export { useSeoProps } from './seo';
 export { useStatus } from './lanyard';

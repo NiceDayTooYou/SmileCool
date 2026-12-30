@@ -83,16 +83,16 @@ export function Dropdown({ children, items, position = 'top-left' }: StandardPro
 
 					<Transition
 						appear={true}
-						enter="transition ease-in-out"
-						enterFrom="transform scale-95 opacity-0"
-						enterTo="transform scale-100 opacity-100"
-						leave="transition ease-in-out"
-						leaveFrom="transform scale-100 opacity-100"
-						leaveTo="transform scale-95 opacity-0"
+						enter="transition duration-200 ease-out"
+						enterFrom="transform scale-95 opacity-0 -translate-y-1"
+						enterTo="transform scale-100 opacity-100 translate-y-0"
+						leave="transition duration-150 ease-in"
+						leaveFrom="transform scale-100 opacity-100 translate-y-0"
+						leaveTo="transform scale-95 opacity-0 -translate-y-1"
 						show={open}>
 						<Menu.Items
 							className={clsx(
-								'absolute z-50 w-[min(20rem,calc(100vw-1rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto mt-2 bg-gray-50 dark:bg-gray-900 backdrop-filter backdrop-blur-sm border border-gray-100 dark:border-gray-500 rounded-md shadow-lg divide-y divide-gray-100 dark:divide-gray-500 focus:outline-none',
+								'absolute z-50 w-[min(20rem,calc(100vw-1rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto mt-2 bg-white/80 dark:bg-slate-900/80 backdrop-filter backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-xl shadow-lg divide-y divide-slate-100 dark:divide-white/10 focus:outline-none',
 								position === 'top-left' && 'origin-top-left left-0',
 								position === 'top-right' && 'origin-top-right right-0',
 							)}>

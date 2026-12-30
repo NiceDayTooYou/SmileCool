@@ -1,17 +1,22 @@
 import { Camera, Color, Geometry, Mesh, Program, Renderer } from 'ogl-typescript';
 import { log } from 'next-axiom';
-import { useEffectOnce } from 'react-use';
-import { useRef } from 'react';
+import { useTheme } from 'next-themes';
+import { useEffect, useRef } from 'react';
 
-import { colors } from '~/lib';
 import VertexShader from './vertex.glsl';
 import FragmentShader from './fragment.glsl';
 
 export function Standard(): JSX.Element {
 	const containerRef = useRef<HTMLDivElement | null>(null);
+	const { resolvedTheme } = useTheme();
+	const dark = resolvedTheme === 'dark';
 
-	useEffectOnce(() => {
+	useEffect(() => {
+		const container = containerRef.current;
+		if (!container) return;
+
 		let animationId = 1;
+		let disposed = false;
 
 		const renderer = new Renderer({
 			depth: false,
@@ -20,13 +25,17 @@ export function Standard(): JSX.Element {
 		});
 
 		const gl = renderer.gl;
+		gl.canvas.style.display = 'block';
+		gl.canvas.style.width = '100%';
+		gl.canvas.style.height = '100%';
+		gl.canvas.style.pointerEvents = 'none';
 
 		const camera = new Camera(gl, {
 			fov: 15,
 		});
 		camera.position.z = 15;
 
-		function handleReisze(): void {
+		function handleResize(): void {
 			renderer.setSize(window.innerWidth, window.innerHeight);
 			camera.perspective({
 				aspect: gl.canvas.width / gl.canvas.height,
@@ -34,16 +43,16 @@ export function Standard(): JSX.Element {
 		}
 
 		try {
-			containerRef.current.appendChild(gl.canvas);
+			container.appendChild(gl.canvas);
 			gl.clearColor(0, 0, 0, 0);
-			window.addEventListener('resize', handleReisze, false);
-			handleReisze();
+			window.addEventListener('resize', handleResize, false);
+			handleResize();
 		} catch (error) {
 			console.error(error);
 			log.error('Failed to initialize canvas', error);
 		}
 
-		const numParticles = 100;
+		const numParticles = 72;
 		const position = new Float32Array(numParticles * 3);
 		const random = new Float32Array(numParticles * 4);
 
@@ -70,8 +79,14 @@ export function Standard(): JSX.Element {
 				uTime: {
 					value: 0,
 				},
-				uColor: {
-					value: new Color(colors.primary[500]),
+				uColorA: {
+					value: new Color(dark ? '#5aa8ff' : '#3b82c4'),
+				},
+				uColorB: {
+					value: new Color(dark ? '#94a3b8' : '#64748b'),
+				},
+				uOpacity: {
+					value: dark ? 0.42 : 0.38,
 				},
 			},
 			transparent: true,
@@ -84,11 +99,14 @@ export function Standard(): JSX.Element {
 			program,
 		});
 
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 		function update(t: number): void {
+			if (disposed) return;
 			animationId = requestAnimationFrame(update);
 
-			particles.rotation.z += 0.0025;
-			program.uniforms.uTime.value = t * 0.00025;
+			if (!reduced) particles.rotation.z += 0.002;
+			program.uniforms.uTime.value = reduced ? 0 : t * 0.00025;
 
 			renderer.render({
 				scene: particles,
@@ -97,8 +115,25 @@ export function Standard(): JSX.Element {
 		}
 		animationId = requestAnimationFrame(update);
 
-		return () => cancelAnimationFrame(animationId);
-	});
+		return () => {
+			disposed = true;
+			cancelAnimationFrame(animationId);
+			window.removeEventListener('resize', handleResize, false);
+			if (gl.canvas.parentNode === container) container.removeChild(gl.canvas);
+		};
+	}, [dark]);
 
-	return <div className="fixed inset-0" ref={containerRef} />;
+	return (
+		<div
+			aria-hidden="true"
+			className="pointer-events-none fixed inset-0 z-0"
+			ref={containerRef}
+			style={{
+				maskImage:
+					'radial-gradient(ellipse 58% 48% at 50% 46%, transparent 0%, transparent 22%, rgba(0,0,0,0.35) 42%, black 68%)',
+				WebkitMaskImage:
+					'radial-gradient(ellipse 58% 48% at 50% 46%, transparent 0%, transparent 22%, rgba(0,0,0,0.35) 42%, black 68%)',
+			}}
+		/>
+	);
 }
