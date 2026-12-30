@@ -9,7 +9,7 @@ import type { ButtonHTMLAttributes } from 'react';
 
 type IconProps = Omit<
 	ButtonHTMLAttributes<HTMLButtonElement>,
-	'onAnimationStart' | 'onAnimationEnd' | 'onDrag' | 'onDragStart' | 'onDragEnd'
+	'onAnimationStart' | 'onAnimationEnd' | 'onDrag' | 'onDragStart' | 'onDragEnd' | 'style'
 >;
 
 export const Icon = forwardRef<HTMLButtonElement, IconProps>(function Icon(
