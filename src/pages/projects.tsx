@@ -16,14 +16,14 @@ export const getStaticProps: GetStaticProps<ProjectProps> = async () => {
 
 	return {
 		props: {
-			stringifiedProjects: JSON.stringify(projects),
+			stringifiedProjects: JSON.stringify(projects ?? []),
 		},
 		revalidate: 3600,
 	};
 };
 
 export default function ProjectsPage({ stringifiedProjects }: ProjectProps): JSX.Element {
-	const projects = JSON.parse(stringifiedProjects) as Array<Project>;
+	const projects = (JSON.parse(stringifiedProjects) as Array<Project> | null) ?? [];
 
 	return (
 		<Layout.Default seo={{ title: '连接-Link' }}>

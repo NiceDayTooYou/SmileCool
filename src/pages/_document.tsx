@@ -11,8 +11,8 @@ export default function Document(): JSX.Element {
 			<body
 				className={clsx(
 					'antialiased',
-					'bg-gradient-to-br from-white via-gray-100 to-white dark:from-black from-20% dark:via-gray-700 dark:to-black to-80%',
-					'font-inter text-gray-500',
+					'bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 from-20% dark:via-slate-900 dark:to-slate-950 to-80%',
+					'font-inter text-slate-600 dark:text-slate-300',
 					'selection:bg-gray-900 selection:dark:bg-white selection:text-white selection:dark:text-primary-500',
 				)}>
 				<Main />

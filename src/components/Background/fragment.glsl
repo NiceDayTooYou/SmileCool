@@ -1,16 +1,17 @@
 precision highp float;
 
 uniform float uTime;
-uniform vec3 uColor;
+uniform vec3 uColorA;
+uniform vec3 uColorB;
+uniform float uOpacity;
 
 varying vec4 vRandom;
 
 void main() {
 	vec2 uv = gl_PointCoord.xy;
 
-	float circle = smoothstep(0.5, 0.4, length(uv - 0.5)) * 1.0;
+	float circle = smoothstep(0.5, 0.38, length(uv - 0.5));
 
-	vec3 green = vec3(0.13, 0.77, 0.37);
-	gl_FragColor.rgb = vRandom.x < 0.5 ? green : uColor;
-	gl_FragColor.a = circle;
+	gl_FragColor.rgb = vRandom.x < 0.58 ? uColorA : uColorB;
+	gl_FragColor.a = circle * uOpacity;
 }
