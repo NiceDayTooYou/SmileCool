@@ -48,8 +48,8 @@ export default function App({ Component, pageProps }: AppProps) {
 				<svg aria-hidden="true" style={{ position: 'absolute', width: 0, height: 0 }}>
 					<defs>
 						<filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%">
-							<feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves={2} seed={7} result="n" />
-							<feDisplacementMap in="SourceGraphic" in2="n" scale={16} xChannelSelector="R" yChannelSelector="G" />
+							<feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves={2} seed={7} result="n" />
+							<feDisplacementMap in="SourceGraphic" in2="n" scale={10} xChannelSelector="R" yChannelSelector="G" />
 						</filter>
 					</defs>
 				</svg>

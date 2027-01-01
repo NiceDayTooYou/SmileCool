@@ -24,7 +24,7 @@ type StandardProps =
 	  } & DefaultProps);
 
 const ButtonStyles =
-	'flex justify-center items-center h-12 px-8 py-4 bg-gray-50 hover:(bg-gray-100 bg-opacity-50 text-primary-400) dark:(bg-gray-900 hover:bg-gray-800) text-base font-bold text-primary-300 rounded-lg default-transition default-focus';
+	'lg-glass lg-glass-btn flex justify-center items-center h-12 px-8 py-4 text-base font-bold text-gray-900 dark:text-white rounded-xl default-focus';
 
 export function Standard({ children, className, icon, ...rest }: StandardProps): JSX.Element {
 	switch (rest.type) {
