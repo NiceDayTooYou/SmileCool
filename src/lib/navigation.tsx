@@ -11,8 +11,29 @@ const staticMenuItems: Array<Array<NavigationItem>> = [
 	[
 		{
 			type: NavigationItemType.LINK,
-			icon: 'feather:heart',
+			icon: 'feather:home',
 			text: 'Home',
+			href: 'https://two.199681.xyz',
+		},
+		{
+			type: NavigationItemType.LINK,
+			icon: 'feather:copy',
+			text: '博客',
+			href: 'https://199681.xyz',
+		},
+		{
+			type: NavigationItemType.LINK,
+			icon: 'feather:star',
+			text: 'Write',
+			href: 'https://web.199681.xyz',
+			external: true,
+		},
+	],
+	[
+		{
+			type: NavigationItemType.LINK,
+			icon: 'feather:heart',
+			text: '首页',
 			href: '/',
 		},
                 {
