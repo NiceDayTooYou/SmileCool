@@ -347,6 +347,19 @@ html.dark .lg-glass-card{
 	}
 }
 
+.hello-mark-stroke{
+	stroke:url(#hello-stroke-light);
+}
+html.dark .hello-mark-stroke{
+	stroke:url(#hello-stroke-dark);
+}
+@media (prefers-reduced-motion:reduce){
+	.hello-mark-stroke{
+		stroke-dashoffset:0!important;
+		transition:none!important;
+	}
+}
+
 @media (prefers-reduced-motion:reduce){
 	.lg-glass-btn,
 	nav button,

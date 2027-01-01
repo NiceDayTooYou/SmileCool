@@ -26,10 +26,7 @@ const staticMenuItems: Array<Array<NavigationItem>> = [
 			icon: 'feather:star',
 			text: 'Write',
 			href: 'https://web.199681.xyz',
-			external: true,
 		},
-	],
-	[
 		{
 			type: NavigationItemType.LINK,
 			icon: 'feather:heart',

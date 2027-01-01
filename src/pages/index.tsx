@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic';
 
-import { Animate, Pill } from '~/components';
+import { Animate } from '~/components';
+import { HelloMark } from '~/components/HelloMark.component';
 import { EventType } from '~/types';
 import { Layout } from '~/layouts';
 
@@ -19,8 +20,6 @@ export default function HomePage(): JSX.Element {
 	const isBirthday =
 		today.getDate() === birthday.getDate() && today.getMonth() === birthday.getMonth();
 
-	const description = `昨天是段历史，明天是个谜团，而今天是天赐的礼物，要像珍惜礼物那样珍惜今天`;
-
 	return (
 		<Layout.Default>
 			{isBirthday && <Event event={EventType.BIRTHDAY} />}
@@ -30,16 +29,14 @@ export default function HomePage(): JSX.Element {
 						as="h1"
 						animation={{
 							opacity: [0, 1],
-							scale: [0.96, 1],
+							scale: [0.98, 1],
 						}}
-						className="text-gray-500 dark:text-white text-5xl sm:text-6xl md:text-6xl lg:text-8xl tracking-tight font-extrabold">
-						Hello <span className="inline-block origin-70 hover:(animate-wave)">😶</span>{' '}
-						I&apos;m <br className="hidden sm:block" />
-						<Pill.Standard className="mt-4 lg-glass-name">Li Yong</Pill.Standard>
+						className="mx-auto">
+						<HelloMark />
 					</Animate>
 
 					<Animate
-						as="p"
+						as="div"
 						animation={{
 							opacity: [0, 1],
 							scale: [0.96, 1],
@@ -48,7 +45,8 @@ export default function HomePage(): JSX.Element {
 						transition={{
 							delay: 0.15,
 						}}>
-						{description}
+						<p>昨天是段历史，明天是个谜团，而今天是天赐的礼物，要像珍惜礼物那样珍惜今天</p>
+						<p className="mt-4">人生如棋、落子无悔、念头通达</p>
 					</Animate>
 				</div>
 			</div>
