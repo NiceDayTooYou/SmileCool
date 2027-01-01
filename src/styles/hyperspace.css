@@ -374,13 +374,13 @@ html.dark .lg-glass-card{
 .hello-mark{
 	display:inline-flex;
 	justify-content:center;
-	max-width:100%;
+	max-width:none;
 	background:transparent;
 }
 
 .hello-mark-svg{
 	display:block;
-	width:min(84vw,20.5rem);
+	width:min(92vw,22.5rem);
 	height:auto;
 	overflow:visible;
 	background:transparent;
@@ -454,6 +454,59 @@ html.dark .hello-tube-ridge{
 	opacity:.95;
 }
 
+.hello-tail-shadow,
+.hello-tail-rim,
+.hello-tail-body,
+.hello-tail-ridge{
+	fill:none;
+	stroke-linecap:round;
+	stroke-linejoin:round;
+}
+
+.hello-tail-shadow{
+	stroke:rgba(51,65,85,.28);
+	stroke-width:23;
+	transform:translate(1px,8px);
+}
+
+.hello-tail-rim{
+	stroke:rgba(30,41,59,.92);
+	stroke-width:24;
+	filter:url(#hello-tube-light);
+}
+
+.hello-tail-body{
+	stroke:rgba(241,245,249,.72);
+	stroke-width:13;
+}
+
+.hello-tail-ridge{
+	stroke:rgba(255,255,255,.98);
+	stroke-width:3.2;
+	pointer-events:none;
+}
+
+html.dark .hello-tail-shadow{
+	stroke:rgba(0,0,0,.55);
+	stroke-width:20;
+}
+
+html.dark .hello-tail-rim{
+	stroke:rgba(226,232,240,.92);
+	stroke-width:20;
+	filter:url(#hello-tube-dark);
+}
+
+html.dark .hello-tail-body{
+	stroke:rgba(148,163,184,.42);
+	stroke-width:11;
+}
+
+html.dark .hello-tail-ridge{
+	stroke:rgba(255,255,255,.98);
+	stroke-width:2.6;
+}
+
 .hero-motto{
 	max-width:100%;
 	margin:1.6rem auto 0;
@@ -499,7 +552,7 @@ html.dark .hero-motto{
 }
 
 @media (min-width:640px){
-	.hello-mark-svg{width:min(46vw,33.75rem);}
+	.hello-mark-svg{width:min(52vw,45rem);}
 }
 
 @media (prefers-reduced-motion:reduce){
