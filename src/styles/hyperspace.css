@@ -359,22 +359,15 @@ html.dark .lg-glass-card{
 	display:inline-flex;
 	justify-content:center;
 	max-width:100%;
+	background:transparent;
 }
 
-.hello-mark-word{
-	display:inline-block;
-	font-family:'Pacifico', cursive;
-	font-size:72px;
-	font-weight:400;
-	line-height:1.15;
-	letter-spacing:.01em;
-	padding:0 .12em .08em;
-	background:linear-gradient(90deg,#0f172a 0%,#1d4ed8 48%,#047857 100%);
-	-webkit-background-clip:text;
-	background-clip:text;
-	color:transparent!important;
-	-webkit-text-fill-color:transparent;
-	filter:drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 8px 18px rgba(29,78,216,.18));
+.hello-mark-svg{
+	display:block;
+	width:min(92vw,30rem);
+	height:auto;
+	overflow:visible;
+	background:transparent;
 	-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
 	mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
 	-webkit-mask-size:220% 100%;
@@ -386,11 +379,63 @@ html.dark .lg-glass-card{
 	animation:hello-write 2s cubic-bezier(.45,.05,.25,1) both;
 }
 
-html.dark .hello-mark-word{
-	background:linear-gradient(90deg,#f8fafc 0%,#7dd3fc 46%,#6ee7b7 100%);
-	-webkit-background-clip:text;
-	background-clip:text;
-	filter:drop-shadow(0 0 14px rgba(125,211,252,.28)) drop-shadow(0 0 22px rgba(110,231,183,.18));
+.hello-mark-svg text{
+	font-family:'Pacifico', cursive;
+	font-size:78px;
+	font-weight:400;
+}
+
+.hello-tube-shadow{
+	fill:rgba(51,65,85,.28);
+	transform:translate(1px,8px);
+}
+
+.hello-tube-rim{
+	fill:none;
+	stroke:rgba(30,41,59,.92);
+	stroke-width:8.5;
+	stroke-linejoin:round;
+	stroke-linecap:round;
+	filter:url(#hello-tube-light);
+}
+
+.hello-tube-body{
+	fill:rgba(255,255,255,.16);
+	stroke:rgba(100,116,139,.35);
+	stroke-width:3.4;
+	paint-order:stroke fill;
+}
+
+.hello-tube-ridge{
+	fill:none;
+	stroke:rgba(255,255,255,1);
+	stroke-width:2.1;
+	stroke-linejoin:round;
+	stroke-linecap:round;
+	opacity:1;
+	pointer-events:none;
+}
+
+html.dark .hello-tube-shadow{
+	fill:rgba(0,0,0,.55);
+}
+
+html.dark .hello-tube-rim{
+	stroke:rgba(226,232,240,.88);
+	stroke-width:4.6;
+	filter:url(#hello-tube-dark);
+}
+
+html.dark .hello-tube-body{
+	fill:rgba(255,255,255,.06);
+	stroke:rgba(255,255,255,.22);
+	stroke-width:1.8;
+}
+
+html.dark .hello-tube-ridge{
+	stroke:rgba(255,255,255,.95);
+	stroke-width:1.7;
+	opacity:.95;
 }
 
 @keyframes hello-write{
@@ -409,11 +454,16 @@ html.dark .hello-mark-word{
 }
 
 @media (min-width:640px){
-	.hello-mark-word{font-size:104px;}
+	.hello-mark-svg{width:min(58vw,38rem);}
+	.hello-mark-svg text{font-size:128px;}
+	.hello-tube-rim{stroke-width:11;}
+	.hello-tube-ridge{stroke-width:3.2;}
+	html.dark .hello-tube-rim{stroke-width:6.2;}
+	html.dark .hello-tube-ridge{stroke-width:2.2;}
 }
 
 @media (prefers-reduced-motion:reduce){
-	.hello-mark-word{
+	.hello-mark-svg{
 		animation:none!important;
 		-webkit-mask-image:none;
 		mask-image:none;
