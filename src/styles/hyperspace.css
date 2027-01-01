@@ -401,6 +401,18 @@ html.dark .lg-glass-card{
 	font-weight:400;
 }
 
+.hello-tail-mask-cut{
+	fill:#000;
+	stroke:#000;
+	stroke-width:11;
+	stroke-linejoin:round;
+	stroke-linecap:round;
+}
+
+html.dark .hello-tail-mask-cut{
+	stroke-width:6.2;
+}
+
 .hello-tube-shadow{
 	fill:rgba(51,65,85,.28);
 	transform:translate(1px,8px);
@@ -456,7 +468,7 @@ html.dark .hello-tube-ridge{
 
 .hello-tail-shadow,
 .hello-tail-rim,
-.hello-tail-body,
+.hello-tail-core,
 .hello-tail-ridge{
 	fill:none;
 	stroke-linecap:round;
@@ -465,46 +477,46 @@ html.dark .hello-tube-ridge{
 
 .hello-tail-shadow{
 	stroke:rgba(51,65,85,.28);
-	stroke-width:23;
+	stroke-width:24;
 	transform:translate(1px,8px);
 }
 
 .hello-tail-rim{
 	stroke:rgba(30,41,59,.92);
-	stroke-width:24;
-	filter:url(#hello-tube-light);
+	stroke-width:26;
+	filter:url(#hello-tail-light);
 }
 
-.hello-tail-body{
-	stroke:rgba(241,245,249,.72);
-	stroke-width:13;
+.hello-tail-core{
+	stroke:rgba(248,250,252,.42);
+	stroke-width:14;
 }
 
 .hello-tail-ridge{
 	stroke:rgba(255,255,255,.98);
-	stroke-width:3.2;
+	stroke-width:2.6;
 	pointer-events:none;
 }
 
 html.dark .hello-tail-shadow{
 	stroke:rgba(0,0,0,.55);
-	stroke-width:20;
+	stroke-width:22;
 }
 
 html.dark .hello-tail-rim{
-	stroke:rgba(226,232,240,.92);
-	stroke-width:20;
-	filter:url(#hello-tube-dark);
+	stroke:rgba(241,245,249,.96);
+	stroke-width:28;
+	filter:url(#hello-tail-dark);
 }
 
-html.dark .hello-tail-body{
-	stroke:rgba(148,163,184,.42);
-	stroke-width:11;
+html.dark .hello-tail-core{
+	stroke:#05070c;
+	stroke-width:15;
 }
 
 html.dark .hello-tail-ridge{
-	stroke:rgba(255,255,255,.98);
-	stroke-width:2.6;
+	stroke:#fff;
+	stroke-width:2.2;
 }
 
 .hero-motto{
@@ -552,7 +564,7 @@ html.dark .hero-motto{
 }
 
 @media (min-width:640px){
-	.hello-mark-svg{width:min(52vw,45rem);}
+	.hello-mark-svg{width:min(52vw,44.75rem);}
 }
 
 @media (prefers-reduced-motion:reduce){
