@@ -348,14 +348,6 @@ html.dark .lg-glass-card{
 }
 
 @font-face{
-	font-family:'Pacifico';
-	src:url('/fonts/Pacifico-Regular.ttf') format('truetype');
-	font-weight:400;
-	font-style:normal;
-	font-display:swap;
-}
-
-@font-face{
 	font-family:'Long Cang';
 	src:url('/fonts/LongCang-Regular.ttf') format('truetype');
 	font-weight:400;
@@ -375,148 +367,84 @@ html.dark .lg-glass-card{
 	display:inline-flex;
 	justify-content:center;
 	max-width:none;
+	margin:0;
+	padding:0;
+	border:0;
 	background:transparent;
+	cursor:pointer;
+	appearance:none;
 }
 
 .hello-mark-svg{
 	display:block;
-	width:min(92vw,22.5rem);
+	width:min(84vw,21rem);
 	height:auto;
 	overflow:visible;
 	background:transparent;
-	-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
-	mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
-	-webkit-mask-size:220% 100%;
-	mask-size:220% 100%;
-	-webkit-mask-repeat:no-repeat;
-	mask-repeat:no-repeat;
-	-webkit-mask-position:100% 0;
-	mask-position:100% 0;
-	animation:hello-write 2s cubic-bezier(.45,.05,.25,1) both;
 }
 
-.hello-mark-svg text{
-	font-family:'Pacifico', cursive;
-	font-size:128px;
-	font-weight:400;
-}
-
-.hello-tail-mask-cut{
-	fill:#000;
-	stroke:#000;
-	stroke-width:11;
-	stroke-linejoin:round;
-	stroke-linecap:round;
-}
-
-html.dark .hello-tail-mask-cut{
-	stroke-width:7.4;
-}
-
-.hello-tube-shadow{
-	fill:rgba(51,65,85,.28);
-	transform:translate(1px,8px);
-}
-
-.hello-tube-rim{
+#apple-hello-path{
 	fill:none;
-	stroke:rgba(30,41,59,.92);
-	stroke-width:11;
-	stroke-linejoin:round;
-	stroke-linecap:round;
-	filter:url(#hello-tube-light);
 }
 
-.hello-tube-body{
-	fill:rgba(255,255,255,.16);
-	stroke:rgba(100,116,139,.35);
-	stroke-width:3.4;
-	paint-order:stroke fill;
-}
-
-.hello-tube-ridge{
+.hello-glass{
 	fill:none;
-	stroke:rgba(255,255,255,1);
-	stroke-width:3.2;
-	stroke-linejoin:round;
 	stroke-linecap:round;
-	opacity:1;
+	stroke-linejoin:round;
+	stroke-dasharray:1000;
+	stroke-dashoffset:1000;
+	animation:hello-draw 2.4s cubic-bezier(.37,0,.2,1) forwards;
+}
+
+.hello-glass-shadow{
+	stroke:rgba(51,65,85,.30);
+	stroke-width:64;
+	transform:translate(2px,28px);
+	filter:url(#hello-glass-shadow);
+}
+
+.hello-glass-rim{
+	stroke:rgba(51,65,85,.92);
+	stroke-width:60;
+}
+
+.hello-glass-core{
+	stroke:rgba(241,245,249,.78);
+	stroke-width:28;
+}
+
+.hello-glass-ridge{
+	stroke:rgba(255,255,255,.96);
+	stroke-width:6;
+	transform:translate(-3px,-4px);
 	pointer-events:none;
 }
 
-html.dark .hello-tube-shadow{
-	fill:rgba(0,0,0,.55);
-}
-
-html.dark .hello-tube-rim{
-	stroke:rgba(226,232,240,.88);
-	stroke-width:6.2;
-	filter:url(#hello-tube-dark);
-}
-
-html.dark .hello-tube-body{
-	fill:rgba(255,255,255,.06);
-	stroke:rgba(255,255,255,.22);
-	stroke-width:1.8;
-}
-
-html.dark .hello-tube-ridge{
-	stroke:rgba(255,255,255,.95);
-	stroke-width:2.2;
-	opacity:.95;
-}
-
-.hello-tail-shadow,
-.hello-tail-rim,
-.hello-tail-core,
-.hello-tail-ridge{
-	fill:none;
-	stroke-linecap:round;
-	stroke-linejoin:round;
-}
-
-.hello-tail-shadow{
-	stroke:rgba(51,65,85,.28);
-	stroke-width:20;
-	transform:translate(1px,8px);
-}
-
-.hello-tail-rim{
-	stroke:rgba(30,41,59,.92);
-	stroke-width:22;
-	filter:url(#hello-tail-light);
-}
-
-.hello-tail-core{
-	stroke:rgba(248,250,252,.42);
-	stroke-width:11;
-}
-
-.hello-tail-ridge{
-	stroke:rgba(255,255,255,.98);
-	stroke-width:2.2;
+.hello-glass-sheen{
+	stroke:rgba(255,255,255,.42);
+	stroke-width:2.5;
+	transform:translate(4px,3px);
 	pointer-events:none;
 }
 
-html.dark .hello-tail-shadow{
-	stroke:rgba(0,0,0,.55);
-	stroke-width:21;
+html.dark .hello-glass-shadow{
+	stroke:rgba(0,0,0,.58);
 }
 
-html.dark .hello-tail-rim{
+html.dark .hello-glass-rim{
 	stroke:rgba(241,245,249,.96);
-	stroke-width:24;
-	filter:url(#hello-tail-dark);
 }
 
-html.dark .hello-tail-core{
-	stroke:#05070c;
-	stroke-width:13;
+html.dark .hello-glass-core{
+	stroke:rgba(8,12,20,.84);
 }
 
-html.dark .hello-tail-ridge{
+html.dark .hello-glass-ridge{
 	stroke:#fff;
-	stroke-width:2;
+}
+
+html.dark .hello-glass-sheen{
+	stroke:rgba(186,210,230,.38);
 }
 
 .hero-motto{
@@ -548,32 +476,19 @@ html.dark .hero-motto{
 	}
 }
 
-@keyframes hello-write{
-	from{
-		-webkit-mask-position:100% 0;
-		mask-position:100% 0;
-		opacity:.15;
-		transform:translateY(8px);
-	}
-	to{
-		-webkit-mask-position:0 0;
-		mask-position:0 0;
-		opacity:1;
-		transform:translateY(0);
-	}
+@keyframes hello-draw{
+	from{stroke-dashoffset:1000;}
+	to{stroke-dashoffset:0;}
 }
 
 @media (min-width:640px){
-	.hello-mark-svg{width:min(52vw,44.75rem);}
+	.hello-mark-svg{width:min(38vw,33.5rem);}
 }
 
 @media (prefers-reduced-motion:reduce){
-	.hello-mark-svg{
+	.hello-glass{
 		animation:none!important;
-		-webkit-mask-image:none;
-		mask-image:none;
-		opacity:1;
-		transform:none;
+		stroke-dashoffset:0;
 	}
 }
 

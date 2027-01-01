@@ -100,5 +100,5 @@ export function Standard(): JSX.Element {
 		return () => cancelAnimationFrame(animationId);
 	});
 
-	return <div className="fixed inset-0" ref={containerRef} />;
+	return <div className="pointer-events-none fixed inset-0" ref={containerRef} />;
 }
