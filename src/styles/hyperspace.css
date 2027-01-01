@@ -410,7 +410,7 @@ html.dark .lg-glass-card{
 }
 
 html.dark .hello-tail-mask-cut{
-	stroke-width:6.2;
+	stroke-width:7.4;
 }
 
 .hello-tube-shadow{
@@ -477,46 +477,46 @@ html.dark .hello-tube-ridge{
 
 .hello-tail-shadow{
 	stroke:rgba(51,65,85,.28);
-	stroke-width:24;
+	stroke-width:20;
 	transform:translate(1px,8px);
 }
 
 .hello-tail-rim{
 	stroke:rgba(30,41,59,.92);
-	stroke-width:26;
+	stroke-width:22;
 	filter:url(#hello-tail-light);
 }
 
 .hello-tail-core{
 	stroke:rgba(248,250,252,.42);
-	stroke-width:14;
+	stroke-width:11;
 }
 
 .hello-tail-ridge{
 	stroke:rgba(255,255,255,.98);
-	stroke-width:2.6;
+	stroke-width:2.2;
 	pointer-events:none;
 }
 
 html.dark .hello-tail-shadow{
 	stroke:rgba(0,0,0,.55);
-	stroke-width:22;
+	stroke-width:21;
 }
 
 html.dark .hello-tail-rim{
 	stroke:rgba(241,245,249,.96);
-	stroke-width:28;
+	stroke-width:24;
 	filter:url(#hello-tail-dark);
 }
 
 html.dark .hello-tail-core{
 	stroke:#05070c;
-	stroke-width:15;
+	stroke-width:13;
 }
 
 html.dark .hello-tail-ridge{
 	stroke:#fff;
-	stroke-width:2.2;
+	stroke-width:2;
 }
 
 .hero-motto{
