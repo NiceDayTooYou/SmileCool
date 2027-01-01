@@ -401,15 +401,57 @@ html.dark .lg-glass-card{
 	font-weight:400;
 }
 
-.hello-solid-body{
-	fill:#111318;
-	stroke:none;
-	filter:url(#hello-solid-light);
+.hello-tube-shadow{
+	fill:rgba(51,65,85,.28);
+	transform:translate(1px,8px);
 }
 
-html.dark .hello-solid-body{
-	fill:#f8f9fb;
-	filter:url(#hello-solid-dark);
+.hello-tube-rim{
+	fill:none;
+	stroke:rgba(30,41,59,.92);
+	stroke-width:11;
+	stroke-linejoin:round;
+	stroke-linecap:round;
+	filter:url(#hello-tube-light);
+}
+
+.hello-tube-body{
+	fill:rgba(255,255,255,.16);
+	stroke:rgba(100,116,139,.35);
+	stroke-width:3.4;
+	paint-order:stroke fill;
+}
+
+.hello-tube-ridge{
+	fill:none;
+	stroke:rgba(255,255,255,1);
+	stroke-width:3.2;
+	stroke-linejoin:round;
+	stroke-linecap:round;
+	opacity:1;
+	pointer-events:none;
+}
+
+html.dark .hello-tube-shadow{
+	fill:rgba(0,0,0,.55);
+}
+
+html.dark .hello-tube-rim{
+	stroke:rgba(226,232,240,.88);
+	stroke-width:6.2;
+	filter:url(#hello-tube-dark);
+}
+
+html.dark .hello-tube-body{
+	fill:rgba(255,255,255,.06);
+	stroke:rgba(255,255,255,.22);
+	stroke-width:1.8;
+}
+
+html.dark .hello-tube-ridge{
+	stroke:rgba(255,255,255,.95);
+	stroke-width:2.2;
+	opacity:.95;
 }
 
 .hero-motto{
