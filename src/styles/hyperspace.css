@@ -87,9 +87,7 @@ main{position:relative;z-index:1}
 nav button,
 main a.lg-glass-btn,
 [role="menu"]{
-	position:relative;
 	isolation:isolate;
-	overflow:hidden;
 	background:var(--lg-fill)!important;
 	-webkit-backdrop-filter:var(--lg-blur);
 	backdrop-filter:blur(18px) saturate(190%);
@@ -97,6 +95,16 @@ main a.lg-glass-btn,
 	box-shadow:var(--lg-shadow)!important;
 	color:var(--lg-label)!important;
 	text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+
+.lg-glass,
+.lg-glass-btn,
+.lg-glass-pill,
+.lg-glass-card,
+nav button,
+main a.lg-glass-btn{
+	position:relative;
+	overflow:hidden;
 }
 
 html.dark .lg-glass,
@@ -227,7 +235,11 @@ html.dark .lg-glass-name::before{
 
 .lg-glass-panel,
 [role="menu"]{
+	position:absolute!important;
+	top:100%;
+	isolation:isolate;
 	border-radius:16px!important;
+	max-height:calc(100vh - 5.5rem);
 	overflow-x:hidden;
 	overflow-y:auto;
 }
