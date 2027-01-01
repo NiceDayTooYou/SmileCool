@@ -92,7 +92,7 @@ export function Dropdown({ children, items, position = 'top-left' }: StandardPro
 						show={open}>
 						<Menu.Items
 							className={clsx(
-								'absolute z-50 w-[min(20rem,calc(100vw-1rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto mt-2 bg-gray-50 dark:bg-gray-900 backdrop-filter backdrop-blur-sm border border-gray-100 dark:border-gray-500 rounded-md shadow-lg divide-y divide-gray-100 dark:divide-gray-500 focus:outline-none',
+								'lg-glass lg-glass-panel absolute z-50 w-[min(20rem,calc(100vw-1rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto mt-2 rounded-2xl shadow-lg divide-y divide-white/30 dark:divide-white/10 focus:outline-none',
 								position === 'top-left' && 'origin-top-left left-0',
 								position === 'top-right' && 'origin-top-right right-0',
 							)}>

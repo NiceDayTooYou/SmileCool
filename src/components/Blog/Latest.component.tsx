@@ -17,7 +17,7 @@ export function Latest({ frontmatter }: LatestProps): JSX.Element {
 		<Link aria-label={ariaLabel} href={href} passHref>
 			<a
 				aria-label={ariaLabel}
-				className="flex flex-col lg:flex-row mt-12 bg-white/75 dark:bg-gray-900/75 dark:border-gray-500 backdrop-filter backdrop-blur-sm rounded-2xl hover:shadow-xl cursor-pointer border-2 border-gray-100 transform motion-safe:hover:-translate-y-1 default-transition default-focus"
+				className="lg-glass lg-glass-card flex flex-col lg:flex-row mt-12 rounded-2xl hover:shadow-xl cursor-pointer transform motion-safe:hover:-translate-y-1 default-transition default-focus"
 				href={href}>
 				{(frontmatter.banner_show ?? true) && (
 					<div className="relative flex justify-center my-auto w-full xl:w-2/4 h-64 border-b-2 sm:h-72 sm:border-0 sm:border-r-2 border-gray-100 dark:border-gray-500 overflow-hidden rounded-2xl rounded-b-none lg:max-w-xl lg:h-96 lg:rounded-l-2xl lg:rounded-r-none default-transition">

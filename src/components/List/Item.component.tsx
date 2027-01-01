@@ -26,7 +26,7 @@ export function Item({
 	title,
 }: ItemProps): JSX.Element {
 	return (
-		<li className="bg-gray-50 bg-opacity-75 dark:bg-gray-900 dark:bg-opacity-75 backdrop-filter backdrop-blur-sm border border-gray-100 dark:border-gray-500 rounded-lg transition ease-in-out duration-300">
+		<li className="lg-glass lg-glass-card rounded-2xl transition ease-in-out duration-300">
 			<div className="flex flex-col sm:flex-row items-center justify-between px-4 py-4 sm:px-6">
 				<div className="flex flex-1 items-center justify-start w-full">
 					{icon &&

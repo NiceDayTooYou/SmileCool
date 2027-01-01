@@ -11,7 +11,7 @@ export function DatePill({ children, className, small = false }: DatePillProps):
 	return (
 		<div
 			className={clsx(
-				'inline-flex justify-center w-full sm:w-auto bg-primary-500 bg-opacity-15 backdrop-filter backdrop-blur-sm saturate-200 rounded-lg text-sm text-primary-500',
+				'lg-glass lg-glass-pill inline-flex justify-center w-full sm:w-auto rounded-lg text-sm text-gray-900 dark:text-white',
 				small ? 'px-2 py-1' : 'px-4 py-2',
 				className,
 			)}>

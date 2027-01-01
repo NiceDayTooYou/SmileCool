@@ -1,28 +1,303 @@
-/* Hyperspace 主站：Dark 纯黑绿星线 / Light 纯白黑星线，按钮原始样式 */
+/* Hyperspace 主站：Dark 纯黑绿星线 / Light 纯白黑星线 */
 html,body{background:#fff!important;color:#111!important}
 html.dark,html.dark body{background:#000!important;color:#f5f5f5!important}
-body{position:relative}
+body{position:relative;overflow-x:hidden}
 #__next{position:relative;z-index:1}
 main h1,main h2,main p{color:#111!important}
 html.dark main h1,html.dark main h2,html.dark main p{color:#fff!important}
 :root{color-scheme:light}
 .dark{color-scheme:dark}
 main{position:relative;z-index:1}
-/* preview/liquid-glass: Liquid Glass (native CSS/SVG, React17-safe) + Animate UI spring feel. Shapes unchanged. */
-:root{--lg-spring:cubic-bezier(.34,1.56,.64,1);--lg-press:cubic-bezier(.2,.9,.3,1)}
-[role="menu"],main button{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 45%,rgba(255,255,255,.24))!important;-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(1.08);backdrop-filter:blur(14px) saturate(180%) brightness(1.08);backdrop-filter:url(#liquid-glass) blur(3px) saturate(180%) brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.28),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.08)}
-html.dark [role="menu"],html.dark main button{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(120,255,190,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.20),inset -1px 0 0 rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.55),0 0 18px rgba(80,255,170,.10)}
-[role="menu"]{border:1px solid rgba(255,255,255,.55)!important;overflow:hidden}
-html.dark [role="menu"]{border-color:rgba(255,255,255,.22)!important}
-[role="menu"] [role="menuitem"]{transition:background .18s ease,transform .35s var(--lg-spring)}
-[role="menu"] [role="menuitem"]:active{transform:scale(.97)}
-button{transition:transform .45s var(--lg-spring),box-shadow .3s ease,background-color .25s ease;-webkit-tap-highlight-color:transparent}
-button svg{display:block;margin:auto;transition:transform .5s var(--lg-spring)}
-@media(hover:hover){main button:hover,header button:hover,nav button:hover{transform:scale(1.045)}button:hover svg{transform:scale(1.08)}}
-button:active{transform:scale(.90);transition-duration:.12s;transition-timing-function:var(--lg-press)}
-button:active svg{transform:scale(.88) rotate(-6deg);transition-duration:.12s}
-button[aria-expanded="true"] svg{transform:rotate(8deg) scale(1.05)}
-button:focus-visible,[role="menuitem"]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){button,button svg,[role="menu"] [role="menuitem"]{transition:none}button:active,main button:hover{transform:none}}
-[role="menu"]>div,[role="menu"]>div>div{background:transparent!important}
-[role="menu"] [role="menuitem"]:hover{background:rgba(127,127,127,.14)!important}
+
+/* Liquid Glass — frosted 3D molded glass for buttons, pills, panels, cards */
+:root{
+	--lg-blur:blur(18px) saturate(190%);
+	--lg-ease:cubic-bezier(.22,1,.36,1);
+	--lg-press:cubic-bezier(.2,.9,.3,1);
+	--lg-label:#111111;
+	--lg-label-dark:#f8fafc;
+	--lg-fill:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.38) 36%,rgba(236,242,248,.52) 100%);
+	--lg-fill-dark:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 40%,rgba(80,255,170,.12) 100%);
+	--lg-border:rgba(148,163,184,.55);
+	--lg-border-dark:rgba(255,255,255,.32);
+	--lg-shadow:
+		inset 0 1.5px 0 rgba(255,255,255,.95),
+		inset 0 10px 18px rgba(255,255,255,.28),
+		inset 0 -1.5px 0 rgba(255,255,255,.42),
+		inset 0 -10px 16px rgba(15,23,42,.08),
+		inset 1px 0 0 rgba(255,255,255,.55),
+		inset -1px 0 0 rgba(15,23,42,.06),
+		0 0 0 1px rgba(15,23,42,.06),
+		0 1px 0 rgba(255,255,255,.7),
+		0 3px 0 rgba(148,163,184,.18),
+		0 10px 22px rgba(15,23,42,.14),
+		0 22px 44px rgba(15,23,42,.10);
+	--lg-shadow-dark:
+		inset 0 1.5px 0 rgba(255,255,255,.55),
+		inset 0 12px 20px rgba(255,255,255,.10),
+		inset 0 -1.5px 0 rgba(255,255,255,.16),
+		inset 0 -10px 18px rgba(0,0,0,.38),
+		inset 1px 0 0 rgba(255,255,255,.18),
+		inset -1px 0 0 rgba(0,0,0,.35),
+		0 1px 0 rgba(255,255,255,.12),
+		0 8px 22px rgba(0,0,0,.55),
+		0 18px 44px rgba(0,0,0,.42),
+		0 0 22px rgba(80,255,170,.10);
+	--lg-shadow-hover:
+		inset 0 1.5px 0 rgba(255,255,255,1),
+		inset 0 12px 20px rgba(255,255,255,.38),
+		inset 0 -1.5px 0 rgba(255,255,255,.55),
+		inset 0 -10px 16px rgba(15,23,42,.06),
+		inset 1px 0 0 rgba(255,255,255,.7),
+		inset -1px 0 0 rgba(15,23,42,.05),
+		0 1px 0 rgba(255,255,255,.7),
+		0 4px 0 rgba(15,23,42,.04),
+		0 14px 28px rgba(15,23,42,.16),
+		0 24px 48px rgba(15,23,42,.12);
+	--lg-shadow-hover-dark:
+		inset 0 1.5px 0 rgba(255,255,255,.72),
+		inset 0 14px 22px rgba(255,255,255,.16),
+		inset 0 -1.5px 0 rgba(255,255,255,.22),
+		inset 0 -10px 18px rgba(0,0,0,.32),
+		inset 1px 0 0 rgba(255,255,255,.28),
+		inset -1px 0 0 rgba(0,0,0,.3),
+		0 1px 0 rgba(255,255,255,.18),
+		0 14px 30px rgba(0,0,0,.62),
+		0 26px 52px rgba(0,0,0,.46),
+		0 0 28px rgba(80,255,170,.16);
+	--lg-shadow-press:
+		inset 0 2px 6px rgba(15,23,42,.16),
+		inset 0 1px 0 rgba(255,255,255,.55),
+		inset 0 -1px 0 rgba(255,255,255,.22),
+		0 2px 6px rgba(15,23,42,.12),
+		0 6px 14px rgba(15,23,42,.10);
+	--lg-shadow-press-dark:
+		inset 0 2px 8px rgba(0,0,0,.55),
+		inset 0 1px 0 rgba(255,255,255,.28),
+		inset 0 -1px 0 rgba(255,255,255,.10),
+		0 2px 8px rgba(0,0,0,.5),
+		0 6px 16px rgba(0,0,0,.4);
+}
+
+.lg-glass,
+.lg-glass-btn,
+.lg-glass-pill,
+.lg-glass-panel,
+.lg-glass-card,
+nav button,
+main a.lg-glass-btn,
+[role="menu"]{
+	position:relative;
+	isolation:isolate;
+	overflow:hidden;
+	background:var(--lg-fill)!important;
+	-webkit-backdrop-filter:var(--lg-blur);
+	backdrop-filter:blur(18px) saturate(190%);
+	border:1px solid var(--lg-border)!important;
+	box-shadow:var(--lg-shadow)!important;
+	color:var(--lg-label)!important;
+	text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+
+html.dark .lg-glass,
+html.dark .lg-glass-btn,
+html.dark .lg-glass-pill,
+html.dark .lg-glass-panel,
+html.dark .lg-glass-card,
+html.dark nav button,
+html.dark main a.lg-glass-btn,
+html.dark [role="menu"]{
+	background:var(--lg-fill-dark)!important;
+	border-color:var(--lg-border-dark)!important;
+	box-shadow:var(--lg-shadow-dark)!important;
+	color:var(--lg-label-dark)!important;
+	text-shadow:0 1px 1px rgba(0,0,0,.45);
+}
+
+.lg-glass::before,
+.lg-glass-btn::before,
+.lg-glass-pill::before,
+.lg-glass-panel::before,
+.lg-glass-card::before,
+nav button::before,
+[role="menu"]::before{
+	content:"";
+	position:absolute;
+	inset:0;
+	border-radius:inherit;
+	pointer-events:none;
+	z-index:0;
+	background:
+		radial-gradient(120% 80% at 50% -10%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.18) 36%,transparent 62%),
+		linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 28%,transparent 52%);
+	mix-blend-mode:screen;
+}
+
+html.dark .lg-glass::before,
+html.dark .lg-glass-btn::before,
+html.dark .lg-glass-pill::before,
+html.dark .lg-glass-panel::before,
+html.dark .lg-glass-card::before,
+html.dark nav button::before,
+html.dark [role="menu"]::before{
+	background:
+		radial-gradient(120% 80% at 50% -10%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 38%,transparent 64%),
+		linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 30%,transparent 54%);
+}
+
+.lg-glass > *,
+.lg-glass-btn > *,
+.lg-glass-pill > *,
+.lg-glass-panel > *,
+.lg-glass-card > *,
+nav button > *,
+[role="menu"] > *{
+	position:relative;
+	z-index:1;
+}
+
+.lg-glass-btn,
+nav button,
+main a.lg-glass-btn{
+	border-radius:14px!important;
+	font-weight:650;
+	letter-spacing:.01em;
+	min-height:44px;
+	-webkit-tap-highlight-color:transparent;
+	transition:transform .28s var(--lg-ease),box-shadow .28s ease,border-color .28s ease,filter .28s ease,background .28s ease;
+}
+
+.lg-glass-btn svg,
+nav button svg{
+	display:block;
+	flex-shrink:0;
+}
+
+.lg-glass-pill{
+	border-radius:18px!important;
+	font-weight:800;
+	letter-spacing:-.02em;
+}
+
+.lg-glass-panel,
+[role="menu"]{
+	border-radius:16px!important;
+	overflow-x:hidden;
+	overflow-y:auto;
+}
+
+.lg-glass-card{
+	border-radius:16px!important;
+}
+
+.lg-glass-btn,
+.lg-glass-btn span,
+.lg-glass-pill,
+nav button{
+	color:inherit!important;
+}
+
+html.dark .lg-glass-btn,
+html.dark .lg-glass-btn span,
+html.dark .lg-glass-pill,
+html.dark nav button{
+	color:inherit!important;
+}
+
+[role="menu"]>div,
+[role="menu"]>div>div{background:transparent!important}
+
+[role="menu"] [role="menuitem"]{
+	color:#1f2937!important;
+	transition:background .18s ease,transform .2s var(--lg-ease);
+}
+html.dark [role="menu"] [role="menuitem"]{color:#f3f4f6!important}
+[role="menu"] [role="menuitem"]:hover,
+[role="menu"] [role="menuitem"][data-headlessui-state~="active"]{
+	background:rgba(255,255,255,.28)!important;
+}
+html.dark [role="menu"] [role="menuitem"]:hover,
+html.dark [role="menu"] [role="menuitem"][data-headlessui-state~="active"]{
+	background:rgba(255,255,255,.10)!important;
+}
+
+@media (hover:hover){
+	.lg-glass-btn:hover,
+	nav button:hover,
+	main a.lg-glass-btn:hover{
+		transform:translateY(-2px);
+		border-color:rgba(255,255,255,.95)!important;
+		box-shadow:var(--lg-shadow-hover)!important;
+		filter:brightness(1.04);
+	}
+	html.dark .lg-glass-btn:hover,
+	html.dark nav button:hover,
+	html.dark main a.lg-glass-btn:hover{
+		border-color:rgba(255,255,255,.42)!important;
+		box-shadow:var(--lg-shadow-hover-dark)!important;
+		filter:brightness(1.08);
+	}
+}
+
+.lg-glass-btn:active,
+nav button:active,
+main a.lg-glass-btn:active{
+	transform:translateY(1px) scale(.98);
+	box-shadow:var(--lg-shadow-press)!important;
+	transition-duration:.12s;
+	transition-timing-function:var(--lg-press);
+	filter:brightness(.98);
+}
+html.dark .lg-glass-btn:active,
+html.dark nav button:active,
+html.dark main a.lg-glass-btn:active{
+	box-shadow:var(--lg-shadow-press-dark)!important;
+}
+
+.lg-glass-btn:focus-visible,
+nav button:focus-visible,
+[role="menuitem"]:focus-visible,
+.lg-glass-card:focus-visible{
+	outline:2px solid currentColor;
+	outline-offset:3px;
+}
+
+.lg-glass-card h1,
+.lg-glass-card h2,
+.lg-glass-card h4,
+.lg-glass-panel,
+.lg-glass-card{
+	color:var(--lg-label);
+}
+html.dark .lg-glass-card h1,
+html.dark .lg-glass-card h2,
+html.dark .lg-glass-card h4,
+html.dark .lg-glass-panel,
+html.dark .lg-glass-card{
+	color:var(--lg-label-dark);
+}
+
+@media (max-width:639px){
+	main a.lg-glass-btn{
+		width:100%;
+		max-width:100%;
+	}
+}
+
+@media (prefers-reduced-motion:reduce){
+	.lg-glass-btn,
+	nav button,
+	main a.lg-glass-btn,
+	[role="menu"] [role="menuitem"]{
+		transition:none!important;
+	}
+	.lg-glass-btn:hover,
+	.lg-glass-btn:active,
+	nav button:hover,
+	nav button:active,
+	main a.lg-glass-btn:hover,
+	main a.lg-glass-btn:active{
+		transform:none!important;
+		filter:none;
+	}
+}
