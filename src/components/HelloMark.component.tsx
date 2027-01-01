@@ -4,7 +4,7 @@ export function HelloMark(): JSX.Element {
 			<svg
 				className="hello-mark-svg"
 				overflow="visible"
-				viewBox="0 0 680 250"
+				viewBox="202 -58 276 286"
 				xmlns="http://www.w3.org/2000/svg">
 				<defs>
 					<filter
@@ -76,16 +76,16 @@ export function HelloMark(): JSX.Element {
 						</feMerge>
 					</filter>
 				</defs>
-				<text className="hello-tube-shadow" textAnchor="middle" x="50%" y="58%">
+				<text className="hello-tube-shadow" textAnchor="middle" x="340" y="145">
 					hello
 				</text>
-				<text className="hello-tube-rim" textAnchor="middle" x="50%" y="54%">
+				<text className="hello-tube-rim" textAnchor="middle" x="340" y="135">
 					hello
 				</text>
-				<text className="hello-tube-body" textAnchor="middle" x="50%" y="54%">
+				<text className="hello-tube-body" textAnchor="middle" x="340" y="135">
 					hello
 				</text>
-				<text className="hello-tube-ridge" textAnchor="middle" x="50%" y="52.2%">
+				<text className="hello-tube-ridge" textAnchor="middle" x="340" y="130.5">
 					hello
 				</text>
 			</svg>

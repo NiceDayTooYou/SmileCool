@@ -5,8 +5,14 @@ export default function Document(): JSX.Element {
 	return (
 		<Html lang="zh-CN">
 			<Head>
-				<link rel="icon" type="image/png" href="/favicon.png" /> 				
+				<link rel="icon" type="image/png" href="/favicon.png" />
 				<meta name="theme-color" content="#000000" />
+				<link rel="preconnect" href="https://fonts.googleapis.com" />
+				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+				<link
+					href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Ma+Shan+Zheng&display=swap"
+					rel="stylesheet"
+				/>
 			</Head>
 			<body
 				className={clsx(

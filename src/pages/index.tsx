@@ -24,7 +24,7 @@ export default function HomePage(): JSX.Element {
 		<Layout.Default>
 			{isBirthday && <Event event={EventType.BIRTHDAY} />}
 			<div className="min-h-screen flex items-center justify-center py-12">
-				<div className="max-w-md sm:max-w-lg md:sm:max-w-2xl lg:sm:max-w-3xl w-full space-y-8 text-center">
+				<div className="w-full max-w-4xl space-y-8 text-center">
 					<Animate
 						as="h1"
 						animation={{
@@ -41,7 +41,7 @@ export default function HomePage(): JSX.Element {
 							opacity: [0, 1],
 							scale: [0.96, 1],
 						}}
-						className="max-w-xs mt-4 md:mt-8 mx-auto text-base text-gray-400 sm:text-lg md:text-xl md:max-w-3xl"
+						className="hero-motto"
 						transition={{
 							delay: 0.15,
 						}}>

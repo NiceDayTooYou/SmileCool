@@ -355,6 +355,22 @@ html.dark .lg-glass-card{
 	font-display:swap;
 }
 
+@font-face{
+	font-family:'Long Cang';
+	src:url('/fonts/LongCang-Regular.ttf') format('truetype');
+	font-weight:400;
+	font-style:normal;
+	font-display:swap;
+}
+
+@font-face{
+	font-family:'Ma Shan Zheng';
+	src:url('/fonts/MaShanZheng-Regular.ttf') format('truetype');
+	font-weight:400;
+	font-style:normal;
+	font-display:swap;
+}
+
 .hello-mark{
 	display:inline-flex;
 	justify-content:center;
@@ -364,7 +380,7 @@ html.dark .lg-glass-card{
 
 .hello-mark-svg{
 	display:block;
-	width:min(92vw,30rem);
+	width:min(84vw,20.5rem);
 	height:auto;
 	overflow:visible;
 	background:transparent;
@@ -381,7 +397,7 @@ html.dark .lg-glass-card{
 
 .hello-mark-svg text{
 	font-family:'Pacifico', cursive;
-	font-size:78px;
+	font-size:128px;
 	font-weight:400;
 }
 
@@ -393,7 +409,7 @@ html.dark .lg-glass-card{
 .hello-tube-rim{
 	fill:none;
 	stroke:rgba(30,41,59,.92);
-	stroke-width:8.5;
+	stroke-width:11;
 	stroke-linejoin:round;
 	stroke-linecap:round;
 	filter:url(#hello-tube-light);
@@ -409,7 +425,7 @@ html.dark .lg-glass-card{
 .hello-tube-ridge{
 	fill:none;
 	stroke:rgba(255,255,255,1);
-	stroke-width:2.1;
+	stroke-width:3.2;
 	stroke-linejoin:round;
 	stroke-linecap:round;
 	opacity:1;
@@ -422,7 +438,7 @@ html.dark .hello-tube-shadow{
 
 html.dark .hello-tube-rim{
 	stroke:rgba(226,232,240,.88);
-	stroke-width:4.6;
+	stroke-width:6.2;
 	filter:url(#hello-tube-dark);
 }
 
@@ -434,8 +450,37 @@ html.dark .hello-tube-body{
 
 html.dark .hello-tube-ridge{
 	stroke:rgba(255,255,255,.95);
-	stroke-width:1.7;
+	stroke-width:2.2;
 	opacity:.95;
+}
+
+.hero-motto{
+	max-width:100%;
+	margin:1.6rem auto 0;
+	padding:0;
+	font-family:'Long Cang','Ma Shan Zheng','Kaiti SC','STKaiti','KaiTi',cursive;
+	font-size:1.3125rem;
+	line-height:1.8;
+	letter-spacing:0;
+	color:#111;
+}
+
+.hero-motto p+p{
+	margin-top:.72em;
+}
+
+html.dark .hero-motto{
+	color:#fff;
+}
+
+@media (min-width:640px){
+	.hero-motto{
+		max-width:40rem;
+		margin-top:2rem;
+		font-size:1.75rem;
+		line-height:1.82;
+		letter-spacing:.03em;
+	}
 }
 
 @keyframes hello-write{
@@ -454,12 +499,7 @@ html.dark .hello-tube-ridge{
 }
 
 @media (min-width:640px){
-	.hello-mark-svg{width:min(58vw,38rem);}
-	.hello-mark-svg text{font-size:128px;}
-	.hello-tube-rim{stroke-width:11;}
-	.hello-tube-ridge{stroke-width:3.2;}
-	html.dark .hello-tube-rim{stroke-width:6.2;}
-	html.dark .hello-tube-ridge{stroke-width:2.2;}
+	.hello-mark-svg{width:min(46vw,33.75rem);}
 }
 
 @media (prefers-reduced-motion:reduce){
