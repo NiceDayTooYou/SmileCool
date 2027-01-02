@@ -99,7 +99,7 @@ const staticMenuItems: Array<Array<NavigationItem>> = [
 			type: NavigationItemType.LINK,
 			icon: 'feather:twitter',
 			text: 'TwitterX',
-			href: 'https://x.com/NiceDayTooYou',
+			href: 'https://x.com/serendipity90',
 			external: true,
 		},
 		{
