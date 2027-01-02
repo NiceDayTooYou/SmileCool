@@ -39,7 +39,7 @@ date: '2023-08-01'
 
 ---
 
--   **This is my twitter, yes, it is called X now, okay, this is my X, [Li Yong](https://twitter.com/NiceDayTooYou) & The remaining one is one of the tools I use to learn English [Pi](https://pi.ai/talk).**
+-   **This is my twitter, yes, it is called X now, okay, this is my X, [Li Yong](https://x.com/serendipity90) & The remaining one is one of the tools I use to learn English [Pi](https://pi.ai/talk).**
 **I will gradually improve and modify these contents in the future.**
 -   **Try & learn a new language while the [Duolingo](https://www.duolingo.com/) bird watches me in my sleep**
 
